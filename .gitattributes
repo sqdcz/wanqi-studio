@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.wasm binary
+*.data binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.cmd text eol=crlf
+*.txt text eol=lf
+*.srt text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.md text eol=lf

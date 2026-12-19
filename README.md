@@ -63,7 +63,7 @@ node online-room-test.mjs
 node private-test.mjs
 ```
 
-浏览器测试使用已安装的 Microsoft Edge。运行前先完成构建。另有 `detect-test.mjs`、`locate-test.mjs`、`training-test.mjs`、`voice-test.mjs`、`review-test.mjs` 和 `variants-test.mjs`。摄像头回归使用合成画面。`bridge-test.mjs` 对 Toy 专用产物使用模拟 SDK，验证所有互动组合及过期条件。
+浏览器测试使用已安装的 Microsoft Edge。运行前先完成构建。另有 `stone-samples-test.mjs`、`detect-test.mjs`、`locate-test.mjs`、`training-test.mjs`、`voice-test.mjs`、`review-test.mjs` 和 `variants-test.mjs`。摄像头回归使用合成画面。`bridge-test.mjs` 对 Toy 专用产物使用模拟 SDK，验证所有互动组合及过期条件。
 
 ## 来源与许可
 

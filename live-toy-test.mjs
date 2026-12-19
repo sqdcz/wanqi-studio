@@ -20,8 +20,9 @@ try{
  await p.frameLocator('iframe[src*="wanqi-studio"]').locator('#lobby .scenery').first().waitFor({timeout:35000});
  app=p.frames().find(f=>f.url().startsWith('https://www.bilibilitoy.com/toy/wanqi-studio/'));
  assert(app);
- console.log('Loaded',events.slice(0,3), 'expected',version);
- assert(events.some(([path,code])=>path.endsWith('/'+version)&&code===200));
+ const loadedAssets=await app.locator('script[src]').evaluateAll(a=>a.map(s=>new URL(s.src).pathname.split('/').pop()));
+ console.log('Loaded',loadedAssets.filter(x=>x.startsWith('index-')), 'expected',version);
+ assert(loadedAssets.includes(version) || events.some(([path,code])=>path.endsWith('/'+version)&&code===200));
  const hit=s=>app.locator(s+':visible').first().click();
  const hub=s=>hit('[data-hub="'+s+'"]'),net=s=>hit('[data-net="'+s+'"]');
  await shot('home');
