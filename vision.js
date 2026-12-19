@@ -24,30 +24,7 @@ function project([a, b, c, d]) {
   };
 }
 
-// Sample diagonal patches, avoiding grid axes and star points.
-function contrasts({ data, width }, cols, rows, size) {
-  function patch(x, y, offsets) {
-    const samples = [];
-    for (const u of offsets)
-      for (const v of offsets) {
-        const k =
-          (Math.floor((y + 0.5 + v) * size) * width +
-            Math.floor((x + 0.5 + u) * size)) *
-          4;
-        if (data[k + 3])
-          samples.push((3 * data[k] + 6 * data[k + 1] + data[k + 2]) / 10);
-      }
-    return samples.sort((a, b) => a - b)[samples.length >> 1];
-  }
-  return Array.from({ length: cols * rows }, (_, i) => {
-    const x = i % cols,
-      y = Math.floor(i / cols);
-    return (
-      patch(x, y, [-0.21, -0.15, -0.1, 0.1, 0.15, 0.21]) -
-      patch(x, y, [-0.48, -0.43, 0.43, 0.48])
-    );
-  });
-}
+import {stoneSamples} from "./stone-samples.js";
 
 export function openVision({
   kind,
@@ -198,7 +175,7 @@ export function openVision({
     track = false,
     last = "",
     stable = 0,
-    scores = [];
+    scores = [], rawContrasts = [];
   let permission = "未知",
     policy = "未知",
     failure = "",
@@ -283,7 +260,7 @@ export function openVision({
         ? `识别分值 0–100 · 均值 ${Math.round((validScores.reduce((a, b) => a + b) * 100) / validScores.length)} · 低于 60 的格数 ${validScores.filter((x) => x < 0.6).length}`
         : "暂无识别分值",
       selectedCell >= 0
-        ? `格 ${(selectedCell % cols) + 1} 列 ${Math.floor(selectedCell / cols) + 1} 行 · 分值 ${Math.round((confidence[selectedCell] || 0) * 100)}${stones ? " · 亮度差 " + Math.round(scores[selectedCell]) : ""}`
+        ? `格 ${(selectedCell % cols) + 1} 列 ${Math.floor(selectedCell / cols) + 1} 行 · 分值 ${Math.round((confidence[selectedCell] || 0) * 100)}${stones ? " · 亮度差 " + Math.round(rawContrasts[selectedCell]) + " · 综合差 " + Math.round(scores[selectedCell]) : ""}`
         : "",
       failure ? "最近错误 " + failure : "无相机错误",
       "报告不含画面、地址、设备标识和访问码",
@@ -440,7 +417,7 @@ export function openVision({
     adjustment = null;
     autoPaused = false;
     confidence = [];
-    scores = [];
+    scores = []; rawContrasts = [];
     selectedCell = -1;
     track = false;
     checkPermission();
@@ -1133,8 +1110,9 @@ export function openVision({
       }
     wc.putImageData(image, 0, 0);
     if (stones) {
-      const next = contrasts(image, cols, rows, size),
-        b = classify(next);
+      const {differences,adjusted:next}=stoneSamples(image,cols,rows,size);
+      rawContrasts=differences;
+      const b = classify(next);
       scores=next;
       if (auto) {
         const key = b.join(",");
