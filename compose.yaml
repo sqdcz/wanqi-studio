@@ -1,0 +1,12 @@
+services:
+  arena:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8790:8790"
+    environment:
+      ARENA_ORIGINS: ${ARENA_ORIGINS:-}
+    volumes:
+      - playerdata:/data
+volumes:
+  playerdata:

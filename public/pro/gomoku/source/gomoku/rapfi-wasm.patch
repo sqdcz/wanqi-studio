@@ -1,0 +1,93 @@
+diff --git a/Rapfi/CMakeLists.txt b/Rapfi/CMakeLists.txt
+index 7661be3..c87eabf 100644
+--- a/Rapfi/CMakeLists.txt
++++ b/Rapfi/CMakeLists.txt
+@@ -325,6 +325,11 @@ set(HEADERS
+     config.h
+ )
+ 
++if(EMSCRIPTEN AND NOT USE_WASM_SIMD)
++    list(REMOVE_ITEM CORE_SOURCES eval/mix10nnue.cpp)
++    add_compile_definitions(NO_MIX10)
++endif()
++
+ add_executable(rapfi
+     ${CORE_SOURCES}
+     $<$<NOT:$<BOOL:${NO_COMMAND_MODULES}>>:${MODULE_SOURCES}>
+@@ -368,24 +373,18 @@ if(EMSCRIPTEN)
+         "-fexceptions "
+         "-flto "
+         "--pre-js ${CMAKE_SOURCE_DIR}/emscripten/preamble.js "
+-        "--closure=1 "
++        "-sENVIRONMENT=web,worker,node "
+         "-s MODULARIZE=1 "
+         "-s EXPORT_NAME=Rapfi "
+         "-s EXPORTED_FUNCTIONS=\"['_main','_gomocupLoopOnce','_emscripten_force_exit']\" "
+-        "-s EXPORTED_RUNTIME_METHODS=\"['cwrap']\" "
++        "-s EXPORTED_RUNTIME_METHODS=\"['cwrap','FS','HEAPU8']\" "
+         "-s EXIT_RUNTIME=1 "
+         "-s ALLOW_MEMORY_GROWTH=1 "
+         "-s IMPORTED_MEMORY=1 "
+         "-s STACK_SIZE=2MB "
+     )
+ 
+-    # get the list of files to preload
+-    file(READ ${NETWORKS_DIR}/wasm_preloads.txt PRELOADS)
+-    string(REGEX REPLACE "\n" ";" PRELOADS "${PRELOADS}")
+-    foreach(PRELOAD ${PRELOADS})
+-        message(STATUS "Preloading: ${NETWORKS_DIR}/${PRELOAD}")
+-		string(CONCAT EMCC_FLAGS ${EMCC_FLAGS} "--preload-file \"${NETWORKS_DIR}/${PRELOAD}\" ")
+-    endforeach()
++    # The host preloads the selected evaluator files into MEMFS before main().
+ 
+     set(WASM_OUTPUT_NAME "rapfi")
+     if(NO_MULTI_THREADING)
+diff --git a/Rapfi/command/gomocup.cpp b/Rapfi/command/gomocup.cpp
+index bfa92cc..3766ea9 100644
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -931,6 +931,11 @@ static uint32_t loop_ready = 0;  // count variable for atomic wait
+     #endif
+ 
+ /// Entry point of one gomocup protocol iter for WASM build
++extern "C" EMSCRIPTEN_KEEPALIVE double rapfiNodes()
++{
++    return static_cast<double>(Search::Engine.nodesSearched());
++}
++
+ extern "C" void gomocupLoopOnce()
+ {
+     #ifdef MULTI_THREADING
+diff --git a/Rapfi/eval/evalconfig.cpp b/Rapfi/eval/evalconfig.cpp
+index 1f0baee..9e12ab5 100644
+--- a/Rapfi/eval/evalconfig.cpp
++++ b/Rapfi/eval/evalconfig.cpp
+@@ -130,6 +130,7 @@ EvaluatorMakerFunc makeEvaluatorMaker(EvaluatorWeightsConfig cfg, PathResolver r
+             },
+             true);
+     }
++#ifndef NO_MIX10
+     else if (cfg.type == "mix10") {
+         return wrapEvaluatorMaker(
+             std::move(cfg),
+@@ -147,6 +148,7 @@ EvaluatorMakerFunc makeEvaluatorMaker(EvaluatorWeightsConfig cfg, PathResolver r
+             },
+             true);
+     }
++#endif
+ #ifdef USE_ORT_EVALUATOR
+     else if (cfg.type == "ort") {
+         std::string deviceName = cfg.ortDevice;
+diff --git a/Rapfi/search/searchoutput.h b/Rapfi/search/searchoutput.h
+index a11d802..1a02359 100644
+--- a/Rapfi/search/searchoutput.h
++++ b/Rapfi/search/searchoutput.h
+@@ -18,6 +18,8 @@
+ 
+ #pragma once
+ 
++#include <vector>
++
+ #include "../core/pos.h"
+ #include "../core/types.h"
+ 

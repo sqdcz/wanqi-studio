@@ -1,0 +1,91 @@
+.arena .netdetail,
+.arena .againV3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin: 4px 0 9px;
+}
+.arena .netdetail button {
+  font-size: 12px;
+  padding: 5px 7px;
+  background: #edf5ef;
+  color: var(--green);
+}
+.arena .netplayers > span {
+  flex: 1;
+  max-width: 50%;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.35;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.arena .netplayers > span small {
+  font-size: 11px;
+  display: block;
+  font-weight: 400;
+}
+.arena .netplayers > span b {
+  font-size: 18px;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.arena .neturgent {
+  color: #bc3b21;
+}
+.arena .netdetail small,
+.arena .againV3 small,
+.arena .arena-v3 small {
+  font-size: 12px;
+}
+.arena .arena-v3 small {
+  display: block;
+  padding-top: 6px;
+}
+.arena .netrow {
+  flex-wrap: wrap;
+}
+.arena .netrow input {
+  flex: 3;
+  min-width: 120px;
+}
+.arena canvas {
+  border: 1px solid #0001;
+  border-radius: 11px;
+  width: min(100%, 52vh);
+}
+.arena .netrow button {
+  padding: 9px 8px;
+}
+.arena .againV3 {
+  margin-top: 8px;
+}
+@media (max-width: 415px) {
+  dialog.arena {
+    padding: 0 12px 13px;
+    line-height: 1.5;
+  }
+  .arena .netrow button {
+    font-size: 13px;
+  }
+  .arena .netrow {
+    gap: 5px;
+  }
+  .arena .netintro {
+    padding: 12px;
+  }
+  .arena label {
+    margin-top: 8px;
+  }
+  .arena .head {
+    height: 47px;
+  }
+  .arena .head h2 {
+    font-size: 16px;
+  }
+  .arena .netdetail small {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,146 @@
+dialog.wq-review {
+  width: min(96vw, 510px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: 0 19px 18px;
+  border: 1px solid #dce4dc;
+  border-radius: 19px;
+  color: #183b31;
+  overscroll-behavior: contain;
+  font-size: 14px;
+}
+dialog.wq-review header,
+.wq-review .rv-flex,
+.wq-review .rv-tabs,
+.wq-review .rv-kpis,
+.wq-review .rv-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+.wq-review header {
+  position: static;
+  height: 58px;
+  font-size: 17px;
+  background: white;
+  border: 0;
+}
+.wq-review small,
+.wq-review .rv-sub {
+  font-size: 12px;
+  color: #587469;
+  line-height: 1.6;
+}
+.wq-review button {
+  font-size: 13px;
+  font-weight: 550;
+  padding: 9px 11px;
+  background: #edf3ee;
+  border-radius: 10px;
+}
+.wq-review .rv-tabs {
+  padding: 4px;
+  background: #edf3ee;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.wq-review .rv-tabs button {
+  flex: 1;
+}
+.wq-review .rv-tabs button[aria-pressed="true"] {
+  background: #fff;
+  color: #145d43;
+  box-shadow: 0 2px 6px #0b392712;
+}
+.wq-review button.rv-primary {
+  background: #15583f;
+  color: white;
+}
+.wq-review button.rv-primary:hover {
+  background: #217451;
+}
+.wq-review .rv-flex {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.wq-review progress {
+  width: 100%;
+  accent-color: #1e855f;
+  height: 8px;
+}
+.wq-review .rv-kpis {
+  padding: 13px 0;
+  background: #143f32;
+  color: #bcd9cd;
+  font-size: 12px;
+  margin: 14px 0;
+  border-radius: 15px;
+  text-align: center;
+}
+.wq-review .rv-kpis div {
+  flex: 1;
+}
+.wq-review .rv-kpis b {
+  display: block;
+  color: #fffdf1;
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+}
+.wq-review .rv-plot svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+.wq-review .rv-slider {
+  margin: 0;
+  padding: 0;
+  accent-color: #2e725b;
+  cursor: pointer;
+}
+.wq-review .rv-card {
+  border: 1px solid #dce7df;
+  padding: 11px 14px;
+  border-radius: 13px;
+  margin-top: 12px;
+}
+.wq-review .rv-card .rv-flex {
+  margin: 3px 0;
+}
+.wq-review .rv-card .rv-flex:last-child {
+  margin-top: 12px;
+}
+.wq-review .rv-warn {
+  color: #bc4319;
+}
+.wq-review .rv-links {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.wq-review canvas {
+  display: block;
+  width: min(100%, 49vh);
+  margin: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 9px;
+}
+.wq-review .rv-body p {
+  margin: 9px 0;
+}
+.wq-review .rv-promote button {
+  margin-right: 5px;
+}
+@media (max-width: 390px) {
+  dialog.wq-review {
+    padding: 0 12px 14px;
+  }
+  .wq-review button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .wq-review .rv-card {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,37 @@
+[Unit]
+Description=Wanqi local chess coach
+After=local-fs.target
+
+[Service]
+Type=simple
+User=wanqi
+Group=wanqi
+WorkingDirectory=/opt/wanqi/text-model
+Environment=LD_LIBRARY_PATH=/opt/wanqi/text-model OMP_NUM_THREADS=2
+ExecStart=/opt/wanqi/text-model/llama-server --model /opt/wanqi/text-model/model.gguf --alias wanqi --host /run/wanqi-coach/model.sock --parallel 1 --ctx-size 2048 --threads 2 --threads-batch 2 --batch-size 128 --ubatch-size 128 --n-predict 160 --no-webui --log-disable --reasoning off --jinja
+RuntimeDirectory=wanqi-coach
+RuntimeDirectoryMode=0700
+Restart=on-failure
+RestartSec=10
+PrivateNetwork=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=1700M
+CPUQuota=165%
+Nice=12
+TasksMax=48
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

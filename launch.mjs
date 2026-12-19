@@ -1,0 +1,12 @@
+import { networkInterfaces } from 'node:os';
+import { startArena } from './server/arena.mjs';
+import { spawn } from 'node:child_process';
+const lan=process.argv.includes('--lan');
+const choices=Object.values(networkInterfaces()).flat().filter(i=>i.family==='IPv4'&&!i.internal&&/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(i.address));
+if(lan&&!choices.length)throw Error('没有发现局域网地址，请先连接可信 Wi-Fi');
+const host=lan?choices[0].address:'127.0.0.1';
+const service=await startArena({host});
+const url=`http://${host}:${service.port}/`;
+console.log(lan?'让两台设备在同一可信局域网打开以下网址':'本机联机测试，请用两个不同的浏览器打开以下网址',url,'\n按 Ctrl+C 关闭服务');
+if(process.platform==='win32')spawn('explorer.exe',[url],{stdio:'ignore'}).unref();
+process.once('SIGINT',async()=>{await service.close()});

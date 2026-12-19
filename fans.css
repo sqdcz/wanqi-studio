@@ -1,0 +1,23 @@
+.wqfans{width:min(432px,94vw);max-height:92dvh;padding:18px;color:#1d3e33;border-radius:22px;overflow:auto;overscroll-behavior:contain}
+.fan-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.fan-head h2{margin:0;font-size:19px}
+.fan-head button{font-size:13px;color:#446b5d;background:#f0f4ee}
+.fan-banner{display:grid;gap:5px;padding:16px 17px;color:#f4f7eb;border-radius:14px;background:radial-gradient(circle at 96% 0,#4a896b,#153f34 68%)}
+.fan-banner strong{font-size:20px;letter-spacing:.05em}
+.fan-banner span{font-size:13px;color:#ceefdb}
+.wqfans p{font-size:14px;line-height:1.6;margin:12px 0}
+.fan-video{background:#f2f5ed;display:grid;gap:5px;padding:11px 14px;border-radius:12px}
+.fan-video b{overflow-wrap:anywhere;line-height:1.5}
+.wqfans small{display:block;color:#537062;line-height:1.6;font-size:12px}
+.wqfans small:first-child{font-weight:bold;color:#267357}
+.fan-ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0}
+.fan-ticks span{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #d6e3dd;border-radius:10px;min-height:39px;font-size:13px;color:#526c61}
+.fan-ticks i{font-style:normal;font-weight:bold}
+.fan-ticks [data-done=yes]{background:#e1f4e7;border-color:#9cccaa;color:#106047}
+.fan-ticks [data-done=no]{background:#fff7e8;border-color:#f3d89f;color:#94530e}
+.wqfans .fan-verify,.fan-go{display:block;text-align:center;width:100%;margin:10px 0;padding:12px;border-radius:11px;background:#14694f;color:#fff;text-decoration:none;font-weight:bold}
+.wqfans [role=status]:not(:empty){padding:8px 10px;border-radius:8px;color:#7c4d19;background:#fff6e7;font-size:13px}
+.wqfans .fan-free{font-size:12px;margin-bottom:2px;color:#456454;border-top:1px solid #e3ebe1;padding-top:9px}
+.fan-note{display:block;border-radius:10px;font-size:13px;padding:10px 12px;background:#edf6f0;color:#266447;margin:10px 0}
+.fan-note button{font-size:13px;color:#135d48;text-decoration:underline;font-weight:600;padding:2px 4px}
+@media(max-width:350px){.wqfans{padding:14px}.fan-ticks span{font-size:12px}.fan-banner span{font-size:12px}.wqfans button{font-size:13px}.fan-banner{padding:13px}}

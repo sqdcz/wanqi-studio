@@ -1,0 +1,189 @@
+.quickbar,
+.netrow,
+.netplayers,
+.netstat,
+.cCheck {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.quickbar {
+  justify-content: flex-end;
+  margin: 0 auto 15px;
+  gap: 3px;
+}
+.quickbar button {
+  color: #225743;
+  font-weight: 600;
+}
+.quickbar button:first-child {
+  background: #e3eee6;
+}
+.quickbar svg {
+  width: 17px;
+}
+@media (max-width: 1100px) {
+  .quickbar {
+    margin: 0 auto 9px;
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    padding-top: 5px;
+  }
+  .quickbar button {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 420px) {
+  .quickbar {
+    gap: 0;
+    justify-content: space-around;
+    margin: 0 auto 7px;
+  }
+  .quickbar button {
+    padding: 6px 5px;
+    gap: 4px;
+  }
+  .quickbar svg {
+    width: 15px;
+  }
+}
+dialog.arena {
+  width: min(520px, 96vw);
+  max-height: 95dvh;
+  padding: 0 18px 18px;
+  overscroll-behavior: contain;
+}
+.arena label {
+  display: block;
+  margin-top: 13px;
+}
+.arena canvas {
+  display: block;
+  width: min(100%, 59vh);
+  margin: auto;
+  cursor: pointer;
+  border-radius: 10px;
+  touch-action: manipulation;
+}
+.arena .head,
+.wqcloud .head {
+  height: 55px;
+}
+.notice {
+  color: #9f4a13;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.notice:not(:empty) {
+  padding: 8px 10px;
+  background: #fff4e6;
+  border-radius: 9px;
+  margin-bottom: 9px;
+}
+.netintro {
+  padding: 16px;
+  background: linear-gradient(120deg, #153c30, #2a6355);
+  border-radius: 14px;
+  color: white;
+}
+.netintro small {
+  color: #bcddcc;
+}
+.netintro strong {
+  display: block;
+  font-size: 19px;
+  margin: 6px 0;
+}
+.netintro p {
+  margin: 0;
+  color: #e3ede7;
+  font-size: 13px;
+}
+.netrow {
+  margin-top: 10px;
+}
+.netrow button {
+  flex: 1;
+}
+.netrow input {
+  margin: 0;
+  min-width: 0;
+}
+.netplayers {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.netplayers span {
+  padding: 5px 8px;
+  border-radius: 8px;
+  max-width: 50%;
+}
+.netplayers .thinking {
+  background: #d7f0df;
+  color: var(--green);
+  font-weight: bold;
+}
+.netstatus {
+  text-align: center;
+  font-weight: bold;
+  color: var(--green);
+  margin: 9px 0;
+}
+.netstat {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.netstat span {
+  flex: 1;
+}
+.netstat small {
+  display: block;
+}
+.arena .netconfirm:not(:empty) {
+  margin-top: 12px;
+}
+.cCheck input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--green);
+}
+.wqcloud hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+.vault,.arena details{border-radius:13px;padding:10px 13px;background:#eff5ef;color:#1b4c3b;margin:12px 0}
+.vault summary,.arena summary{cursor:pointer;font-size:14px;font-weight:650}
+.vault p,.vault small{display:block;color:#46655a;font-size:13px;line-height:1.55}
+.vault small{margin-top:9px}
+.vault input{font-size:15px}
+.vault .netrow button:first-child{flex:2}
+.wqcloud input[type=checkbox]{accent-color:var(--green)}
+.wqcloud{overflow-wrap:anywhere}
+.sys-head,.sys-row,.bridge-banner{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sys-head{padding:13px 15px;background:#163f35;color:white;border-radius:12px}
+.sys-head span,.sys-check p{font-size:13px}
+.sys-row{font-size:13px;padding:8px 0;border-bottom:1px solid #e4ebe4}
+.sys-row b{min-width:80px;color:#415448}
+.sys-row span{text-align:right;overflow-wrap:anywhere;color:#127451}
+.sys-row.info span{color:#5a6d62}
+.sys-row.warn span{color:#aa5015}
+.sys-row b:before{content:"";display:inline-block;background:#259269;border-radius:100%;width:6px;height:6px;margin:0 6px 2px 1px}
+.sys-row.info b:before{background:#9aa99e}
+.sys-row.warn b:before{background:#d5862b}
+.sys-check .netrow .green{margin-top:0!important}
+.sys-check textarea{width:100%;height:86px;margin-top:8px}
+.bridge-banner{background:#e3f0e6;border-radius:12px;font-size:13px;padding:4px 13px;color:#244b37}
+.bridge-banner button{flex:none}
+@media(max-width:420px){.bridge-banner{font-size:12px;padding:3px 9px}.bridge-banner button{font-size:12px;gap:2px}}
+main nav#tabs{margin:12px auto 7px;position:relative;scrollbar-width:none;scroll-padding-inline:12px}
+main .quickbar{border-top:1px solid var(--line);padding:6px 0 0;gap:4px;justify-content:flex-start;max-width:1100px;margin:0 auto 12px;overflow:auto;scrollbar-width:none}
+main .quickbar button{flex:1 0 auto;min-width:0;padding:7px 10px}
+main .quickbar button:hover{background-color:#e1eee6}
+@media(min-width:901px){main nav#tabs button{flex:1;padding:7px 11px;justify-content:center} main .quickbar{padding-top:4px} }
+@media(min-width:901px) and (max-height:850px){main .quickbar{max-width:1000px}}
+@media(max-width:680px){main .quickbar{margin-bottom:8px;gap:2px}main .quickbar button{font-size:12px;padding:6px 5px} main nav#tabs{margin-top:8px;margin-bottom:5px}}
+.arena .share-private{width:100%;background:#eef6ef;color:#15644c;white-space:normal;margin-top:9px}
+.arena .manual-copy{font-size:13px;display:block;padding:8px;margin:8px 0}
+@media(max-width:365px){.arena .netrow{flex-wrap:wrap}.arena .netrow #netCode{flex:1 1 100%}.arena .netrow button{font-size:13px;padding:7px 8px}}

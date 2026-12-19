@@ -1,0 +1,162 @@
+dialog.wqt {
+  width: min(490px, 97vw);
+  max-height: 96vh;
+  max-height: 96dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  color: #163d32;
+  background: #fbfcf8;
+}
+.wqt-body {
+  padding: 0 16px 16px;
+}
+.wqt-head,
+.wqt-meter,
+.wqt-row,
+.wqt-tabs,
+.wqt-badges,
+.wqt-log div,
+.wqt-objective {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.wqt-head {
+  height: 48px;
+  font-size: 18px;
+}
+.wqt-head button,
+.wqt-log button {
+  font-size: 13px;
+}
+.wqt-meter,
+.wqt-score {
+  background: linear-gradient(115deg, #153a30, #286e54);
+  color: #fff;
+  font-size: 13px;
+  border-radius: 12px;
+  padding: 12px;
+}
+.wqt-meter span {
+  color: #bcebd7;
+  font-size: 12px;
+}
+.wqt-tabs {
+  margin: 10px 0;
+  overflow: auto;
+  gap: 1px;
+}
+.wqt-tabs button {
+  padding: 7px 5px;
+  font-size: 12px;
+}
+.wqt-tabs .wqt-on {
+  background: #d9eee0;
+  color: #07533d;
+}
+.wqt-objective {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.wqt canvas {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  width: min(100%, 48vh);
+  height: auto;
+  border-radius: 9px;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.wqt-note {
+  font-size: 13px;
+  margin: 10px 0;
+  min-height: 2.8em;
+  color: #50635a;
+  overflow-wrap: anywhere;
+}
+.wqt-correct {
+  color: #086341;
+  font-weight: bold;
+}
+.wqt-row button {
+  flex: 1;
+  font-size: 13px;
+  padding: 10px 6px;
+}
+.wqt-badges {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin: 12px 0 0;
+}
+.wqt-badges span {
+  background: #eef0ec;
+  color: #647168;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.wqt-badges .earned {
+  background: #f6e7c3;
+  color: #815012;
+}
+.wqt-config {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+.wqt-config label {
+  min-width: 0;
+  font-size: 12px;
+  color: #61756b;
+}
+.wqt-config select {
+  margin-top: 2px;
+  color: #17372c;
+  font-size: 13px;
+  padding: 6px;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.wqt-score {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  margin: 10px 0;
+  padding: 6px 12px;
+}
+.wqt-score small {
+  color: #bde0d2;
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+.wqt-score strong {
+  font-size: 20px;
+}
+.wqt-log div {
+  font-size: 12px;
+  border-top: 1px solid #e1e8df;
+  margin-top: 7px;
+}
+.wqt-config:has(select:disabled) {
+  display: none;
+}
+@media (max-width: 395px) {
+  .wqt-body {
+    padding: 0 10px 12px;
+  }
+  .wqt-tabs button {
+    padding: 6px 3px;
+  }
+  .wqt-meter {
+    padding: 8px;
+  }
+  .wqt-objective small {
+    font-size: 11px;
+  }
+}

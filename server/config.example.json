@@ -1,0 +1,10 @@
+{
+  "origins":["http://localhost:5173","http://127.0.0.1:5173"],
+  "port":8787,
+  "engines":{
+    "go":{"file":"C:/AI/katago.exe","args":["analysis","-config","C:/AI/analysis.cfg","-model","C:/AI/model.bin.gz"]},
+    "chess":{"file":"C:/AI/stockfish.exe"},
+    "xiangqi":{"file":"C:/AI/pikafish.exe","options":{"EvalFile":"C:/AI/pikafish.nnue"}},
+    "gomoku":{"file":"C:/AI/Rapfi/rapfi.exe"}
+  }
+}

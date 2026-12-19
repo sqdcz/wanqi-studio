@@ -1,0 +1,37 @@
+[Unit]
+Description=Wanqi Mandarin speech
+After=local-fs.target
+
+[Service]
+Type=simple
+User=wanqi
+Group=wanqi
+WorkingDirectory=/opt/wanqi/voice
+Environment=PYTHONPATH=/opt/wanqi/voice/lib
+Environment=OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/wanqi/voice/voice-service.py
+RuntimeDirectory=wanqi-voice
+RuntimeDirectoryMode=0700
+Restart=on-failure
+RestartSec=6
+NoNewPrivileges=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+MemoryMax=1000M
+CPUQuota=170%
+Nice=8
+TasksMax=32
+[Install]
+WantedBy=multi-user.target

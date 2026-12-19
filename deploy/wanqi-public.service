@@ -1,0 +1,39 @@
+[Unit]
+Description=Wanqi public matches and analysis
+After=network.target wanqi-coach.service wanqi-voice.service
+Wants=wanqi-coach.service wanqi-voice.service
+
+[Service]
+Type=simple
+User=wanqi
+Group=wanqi
+WorkingDirectory=/opt/wanqi/current
+EnvironmentFile=/etc/wanqi/public.env
+ExecStart=/opt/wanqi/runtime/node server/arena.mjs
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=12
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+InaccessiblePaths=/etc/wanqi /var/lib/wanqi /opt/wanqi/staging /opt/wanqi/backups /opt/wanqi/voice /opt/wanqi/text-model
+StateDirectory=wanqi-public
+StateDirectoryMode=0700
+UMask=0077
+MemoryMax=520M
+CPUQuota=135%
+TasksMax=48
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

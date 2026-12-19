@@ -1,0 +1,35 @@
+[Unit]
+Description=Wanqi private board game room
+After=network.target
+
+[Service]
+Type=simple
+User=wanqi
+Group=wanqi
+WorkingDirectory=/opt/wanqi/current
+EnvironmentFile=/etc/wanqi/site.env
+ExecStart=/opt/wanqi/runtime/node server/arena.mjs
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=12
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+StateDirectory=wanqi
+StateDirectoryMode=0700
+UMask=0077
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
